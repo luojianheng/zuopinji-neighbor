@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Neighbor · 孩子拼车 · PRD & 高保真原型</title>
+  <!-- Tailwind (主要 & 备用) -->
+  <link href="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" media="print" onload="this.media='all'">
+  <!-- Font Awesome 6 (主要 & 备用) -->
+  <link href="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-100-M/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+  <!-- Google Fonts: Noto Sans/Serif SC -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Mermaid -->
+  <script src="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/mermaid/8.14.0/mermaid.min.js"></script>
+  <style>
+    /* 自定义微交互与设计系统强化 */
+    body {
+      font-family: 'Noto Sans SC', Tahoma, Arial, Roboto, 'Droid Sans', 'Helvetica Neue', 'Droid Sans Fallback', 'Heiti SC', 'Hiragino Sans GB', Simsun, sans-serif;
+      background: #f4f7fb;
+      scroll-behavior: smooth;
+    }
+    .prd-card, .proto-phone {
+      transition: all 0.2s ease;
+    }
+    .prd-card:hover {
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02);
+    }
+    .mock-btn {
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s;
+    }
+    .mock-btn:active {
+      transform: scale(0.97);
+    }
+    .phone-frame {
+      background: white;
+      border-radius: 40px;
+      box-shadow: 0 30px 40px -15px rgba(0,40,80,0.25);
+      padding: 16px 10px;
+      border: 1px solid rgba(255,255,255,0.5);
+      backdrop-filter: blur(2px);
+      width: 300px;
+      min-width: 280px;
+      transition: all 0.3s;
+    }
+    .phone-screen {
+      background: #f9fafc;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid #edf2f7;
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+    /* 状态栏模拟 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 16px 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+    /* 设计系统色板 */
+    .brand-gradient {
+      background: linear-gradient(135deg, #2B4F8C 0%, #4895D6 100%);
+    }
+    .badge-safe {
+      background-color: #E6F7EC;
+      color: #0E6245;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #5F6C84;
+    }
+    .mermaid {
+      background: white;
+      padding: 20px;
+      border-radius: 24px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    /* 核心痛点标注 */
+    .pain-spotlight {
+      border-left: 4px solid #F59E0B;
+      background-color: #FFFBEB;
+      padding: 16px;
+      border-radius: 16px;
+    }
+    /* 交互提示 */
+    .interact-hint {
+      position: relative;
+    }
+    .interact-hint:after {
+      content: "点击体验演示反馈";
+      position: absolute;
+      bottom: -20px;
+      left: 0;
+      font-size: 9px;
+      color: #8F9EB5;
+      white-space: nowrap;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-800">
+
+  <!-- 主容器 -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- 头部品牌区 -->
+    <div class="flex items-center space-x-4">
+      <div class="brand-gradient w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg">
+        <i class="fa-solid fa-car-side text-xl"></i>
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Neighbor<span class="text-blue-600 font-light">·邻里孩子拼车出行产品需求文档（面试作品样例）</span></h1>
+        <p class="text-gray-500 text-sm mt-1">北美中产双职工 · 孩子上下学信任拼车</p>
+      </div>
+    </div>
+
+    <!-- ============ 第一部分：产品需求文档 PRD ============ -->
+    <section class="space-y-6">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-file-lines text-blue-600 text-xl"></i>
+        <h2 class="text-2xl font-semibold text-gray-800">产品需求文档</h2>
+      </div>
+
+      <!-- 文档信息表格 -->
+      <div class="prd-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <h3 class="text-lg font-medium mb-3 flex items-center"><i class="fa-regular fa-pen-to-square text-blue-500 mr-2"></i>文档信息</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="bg-gray-50 text-gray-600">
+              <tr><th class="px-4 py-2 text-left">版本</th><th class="px-4 py-2 text-left">时间</th><th class="px-4 py-2 text-left">更新人</th><th class="px-4 py-2 text-left">内容</th><th class="px-4 py-2 text-left">位置</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-b"><td class="px-4 py-2">1.0</td><td class="px-4 py-2">2016-03-30</td><td class="px-4 py-2">骆健恒（电话13609082650）</td><td class="px-4 py-2">创建完整PRD及原型规划</td><td class="px-4 py-2">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4 text-gray-500 text-sm"><span class="font-medium">相关文档：</span>北美校车缺口分析报告(2015) · 家长接送痛点访谈总结 · 背景审查合作方尽调</div>
+      </div>
+
+      <!-- 一、需求背景 -->
+      <div class="prd-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-5">
+        <h3 class="text-lg font-medium flex items-center"><i class="fa-regular fa-compass text-blue-500 mr-2"></i>一、需求背景</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <p class="font-semibold text-gray-700">1. 解决什么问题？</p>
+            <p class="text-sm text-gray-600 mt-1">北美中产双职工家庭因工作时间固定，无法准时接送孩子上下学。现有校车线路覆盖不足，而随意拼车存在严重安全隐患与信任缺失。Neighbor通过社区熟人网络+双重背景认证+实时行程追踪，让家长安心拼车，孩子准时到达。</p>
+          </div>
+          <div>
+            <p class="font-semibold text-gray-700">2. 覆盖多少用户？</p>
+            <p class="text-sm text-gray-600 mt-1">初期聚焦加州、德州、纽约州等 suburban 区域，约120万潜在家庭。典型用户画像：双职工、年收入8-15万美元、有6-12岁儿童、通勤时间>30分钟。</p>
+          </div>
+          <div>
+            <p class="font-semibold text-gray-700">3. 上线计划？</p>
+            <p class="text-sm text-gray-600 mt-1">2016 Q3 圣何塞试点（500家庭内测）→ Q4 湾区正式发布 → 2017 Q1 扩展至德州/纽约，并与当地PTA合作推广。</p>
+          </div>
+          <div>
+            <p class="font-semibold text-gray-700">4. 还需要准备什么？</p>
+            <p class="text-sm text-gray-600 mt-1">与Sterling背景调查公司API对接；购买百万美元责任险；开发紧急联系及客服响应机制；社区信任大使线下培训。</p>
+          </div>
+        </div>
+        <!-- 需求列表 -->
+        <div class="mt-4">
+          <p class="font-semibold text-gray-700 mb-2">5. 需求列表 (MVP优先级)</p>
+          <table class="min-w-full text-sm border">
+            <thead class="bg-gray-50"><tr><th class="px-3 py-2">需求项</th><th class="px-3 py-2">优先级</th><th class="px-3 py-2">状态</th></tr></thead>
+            <tbody>
+              <tr><td class="px-3 py-2 border-t">家长/司机双重背景认证 (SSN/ID验证)</td><td>P0</td><td>📋 设计中</td></tr>
+              <tr><td class="px-3 py-2 border-t">发布行程(选择孩子/学校/时间)</td><td>P0</td><td>📋 原型完成</td></tr>
+              <tr><td class="px-3 py-2 border-t">智能匹配(同路线/评分/互评)</td><td>P1</td><td>🔍 调研中</td></tr>
+              <tr><td class="px-3 py-2 border-t">实时GPS追踪+到达通知</td><td>P0</td><td>📋 原型完成</td></tr>
+              <tr><td class="px-3 py-2 border-t">紧急联系人/一键SOS</td><td>P0</td><td>✅ 已规划</td></tr>
+              <tr><td class="px-3 py-2 border-t">支付/积分补偿( Stripe )</td><td>P1</td><td>🔍 待定</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 二、方案概述 与 流程图 -->
+      <div class="prd-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4">
+        <h3 class="text-lg font-medium"><i class="fa-regular fa-map text-blue-500 mr-2"></i>二、方案概述</h3>
+        <p class="text-sm text-gray-600"><span class="font-semibold">2.1 核心业务流程：</span>家长注册 → 提交背景审查 → 添加家庭/孩子信息 → 发布行程需求 (或成为司机接单) → 系统根据路线/认证/信任分匹配 → 双方确认 → 行程中实时追踪 → 到达确认/互评 → 积分结算。</p>
+        <div class="mt-4 mermaid">
+          graph TD
+            A[注册/登录] --> B[背景认证<br/>上传ID+自拍]
+            B --> C{认证通过?}
+            C -->|是| D[添加孩子/学校/常用路线]
+            C -->|否| E[人工复审/补充材料]
+            D --> F[发布行程需求/或提供空位]
+            F --> G[智能匹配<br/>同社区/同校/信任分>80]
+            G --> H[双方确认行程]
+            H --> I[接送进行中<br/>实时位置共享]
+            I --> J[到达确认 & 支付积分]
+            J --> K[互评 & 信任分更新]
+        </div>
+        <p class="text-sm text-gray-600 mt-3"><span class="font-semibold">2.2 核心功能流程示意：</span> 从首页“发布新行程” → 选择孩子 → 选择时间与地点 → 预览匹配候选人 → 选择信任司机 → 确认上车点 → 等待对方接受 → 行程卡片出现倒计时。</p>
+      </div>
+
+      <!-- 三、细节方案 略缩但涵盖核心 -->
+      <div class="prd-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-4">
+        <h3 class="text-lg font-medium"><i class="fa-regular fa-rectangle-list text-blue-500 mr-2"></i>三、细节方案 (节选)</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="border-l-4 border-blue-300 pl-3">
+            <span class="font-semibold">3.1 认证与信任体系</span>
+            <p class="text-xs text-gray-500 mt-1">背景审查通过后显示“Trust+ 认证”徽章；互评分数、历史行程次数、准时率影响信任分。家长可设置仅限相同学校/社区的人可见。</p>
+          </div>
+          <div class="border-l-4 border-blue-300 pl-3">
+            <span class="font-semibold">3.2 智能匹配算法</span>
+            <p class="text-xs text-gray-500 mt-1">根据地理范围、时间窗、车辆座位、孩子年龄自动推荐前5名匹配对象，并展示共同好友/同校家长数。</p>
+          </div>
+          <div class="border-l-4 border-blue-300 pl-3">
+            <span class="font-semibold">3.3 行程守护模式</span>
+            <p class="text-xs text-gray-500 mt-1">司机出发时自动分享实时位置给双方家长；到达前10分钟通知；若路线偏离20%触发SOS及客服介入。</p>
+          </div>
+          <div class="border-l-4 border-blue-300 pl-3">
+            <span class="font-semibold">3.4 紧急联系人看板</span>
+            <p class="text-xs text-gray-500 mt-1">每位孩子可设置2位紧急联系人，行程中可随时查看车辆位置；一键呼叫司机(匿名保护)。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四/五 非功能+评估风险 -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="prd-card bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+          <h4 class="font-semibold flex items-center"><i class="fa-solid fa-gauge-high text-blue-400 mr-2"></i>四、非功能性需求</h4>
+          <ul class="text-xs space-y-2 mt-2 text-gray-600 list-disc pl-5">
+            <li>性能: 地图加载<2s, 实时位置更新频率>5秒/次, 99.5%可用性</li>
+            <li>安全: 端到端加密行程数据; 背景审查存储符合GDPR/CCPA; 支付信息 token化</li>
+            <li>兼容性: iOS 15+ / Android 11+ / 主流浏览器Safari, Chrome</li>
+          </ul>
+        </div>
+        <div class="prd-card bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+          <h4 class="font-semibold flex items-center"><i class="fa-solid fa-chart-line text-blue-400 mr-2"></i>五、评估与风险</h4>
+          <ul class="text-xs space-y-2 mt-2 text-gray-600 list-disc pl-5">
+            <li>评估指标: 周活拼车完成数, 投诉率<0.5%, 认证转化率>70%</li>
+            <li>潜在风险: 背景审查漏洞 -> 引入活体验证+合作方担保; 拼车纠纷 -> 内置保险及客服仲裁</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第二部分：高保真原型设计 ============ -->
+    <section class="space-y-8">
+      <div class="flex items-center space-x-2 border-t pt-8">
+        <i class="fa-solid fa-paint-brush text-indigo-600 text-xl"></i>
+        <h2 class="text-2xl font-semibold text-gray-800">高保真原型 · 设计系统与交互演示</h2>
+      </div>
+
+      <!-- 设计系统简述+颜色 -->
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-3xl shadow-sm flex flex-col space-y-4">
+          <span class="text-xs font-semibold tracking-wider text-gray-400">DESIGN TOKENS</span>
+          <div class="flex space-x-3">
+            <div class="w-10 h-10 rounded-xl brand-gradient shadow"></div>
+            <div class="w-10 h-10 rounded-xl bg-[#E6F7EC] border"></div>
+            <div class="w-10 h-10 rounded-xl bg-[#FFEDD5] border"></div>
+            <div class="w-10 h-10 rounded-xl bg-[#F1F5F9] border"></div>
+          </div>
+          <p class="text-sm font-medium">主色: 深海蓝 #2B4F8C · 安全绿 #0E6245 · 暖提示橘</p>
+          <p class="text-xs text-gray-500">圆角: 32px(大卡片) / 20px(按钮) / 40px(手机框架)   ·   字体: Noto Sans SC 三级粗细</p>
+        </div>
+        <div class="bg-white p-5 rounded-3xl shadow-sm col-span-2 flex items-center justify-around">
+          <div class="text-center"><span class="stat-value">34</span><div class="stat-label">信任分影响因子</div></div>
+          <div class="text-center"><span class="stat-value">8</span><div class="stat-label">背景认证步骤</div></div>
+          <div class="text-center"><span class="stat-value">100%</span><div class="stat-label">行程实时追踪</div></div>
+        </div>
+      </div>
+
+      <!-- 痛点解决方案详解 醒目区域 -->
+      <div class="pain-spotlight flex flex-wrap gap-4 items-start">
+        <i class="fa-regular fa-lightbulb text-amber-500 text-2xl"></i>
+        <div class="flex-1">
+          <p class="font-bold text-amber-800">核心痛点 · 针对性设计</p>
+          <div class="grid sm:grid-cols-3 gap-3 mt-2 text-sm">
+            <div>🔹 <span class="font-medium">“孩子交给陌生人，怎么放心？”</span> —— 强制双重背景认证 + 社区熟人关系网提示 + 可查看共同群组。</div>
+            <div>🔹 <span class="font-medium">“迟到了也不知道”</span> —— 实时GPS追踪、预计到达、迟到保险预警。</div>
+            <div>🔹 <span class="font-medium">“万一发生纠纷？”</span> —— 行程中匿名通话 + 紧急按钮直达客服 + 每次行程保险保障。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 高保真原型手机墙 (可点击交互演示) -->
+      <p class="text-sm font-medium text-gray-500 flex items-center"><i class="fa-regular fa-hand-pointer mr-1"></i>点击下方原型中的按钮体验反馈 (模拟轻交互)</p>
+      <div class="flex flex-wrap gap-6 justify-center lg:justify-start">
+        <!-- 原型1: 首页/今日行程 -->
+        <div class="phone-frame">
+          <div class="phone-screen flex flex-col">
+            <div class="status-bar"><span>9:41</span><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="px-3 flex-1">
+              <div class="flex justify-between items-center mt-1"><span class="font-bold text-lg">Neighbor</span><div class="bg-blue-100 rounded-full px-3 py-1 text-xs font-bold text-blue-800">Trust+ 90</div></div>
+              <div class="mt-3 bg-blue-50 p-3 rounded-xl flex justify-between items-center">
+                <div><span class="text-xs text-gray-500">今日行程</span><div class="font-bold">3:45 PM 接Emma</div></div>
+                <div class="mock-btn bg-white px-3 py-1 rounded-full text-xs shadow-sm" onclick="alert('模拟: 进入行程详情页')">查看</div>
+              </div>
+              <div class="mt-3"><span class="text-sm font-medium">推荐拼车</span></div>
+              <div class="flex items-center justify-between mt-2 bg-white p-2 rounded-xl border">
+                <div class="flex items-center space-x-2"><div class="w-8 h-8 bg-gray-200 rounded-full"></div><div><span class="text-sm font-medium">Sarah M.</span><span class="badge-safe ml-2"><i class="fa-regular fa-circle-check mr-1"></i>已认证</span></div></div>
+                <i class="fa-regular fa-message text-gray-400 mock-btn" onclick="alert('模拟: 打开聊天')"></i>
+              </div>
+              <div class="mt-4 flex justify-center">
+                <div class="mock-btn brand-gradient text-white px-6 py-2 rounded-full text-sm w-full text-center" onclick="alert('模拟: 发布新行程')">+ 发布新行程</div>
+              </div>
+              <!-- 微交互提示 -->
+              <div class="text-[10px] text-gray-400 text-center mt-3 interact-hint">按钮可点击演示</div>
+            </div>
+          </div>
+          <p class="text-xs text-center mt-2 text-gray-500">🏠 家庭看板 · 信任分可视化</p>
+        </div>
+
+        <!-- 原型2: 发布行程 (学校/时间选择) -->
+        <div class="phone-frame">
+          <div class="phone-screen flex flex-col">
+            <div class="status-bar"><span>9:41</span><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="px-3 flex-1">
+              <div class="flex items-center space-x-1 mt-2"><i class="fa-solid fa-chevron-left text-xs"></i><span class="text-sm font-medium">发布行程</span></div>
+              <div class="mt-3"><span class="text-xs font-medium text-gray-400">选择孩子</span>
+                <div class="flex space-x-2 mt-1"><div class="bg-blue-100 rounded-full px-4 py-2 text-sm">Emma (6)</div><div class="bg-gray-100 rounded-full px-4 py-2 text-sm">Noah (9)</div></div>
+              </div>
+              <div class="mt-3"><span class="text-xs font-medium text-gray-400">学校</span><div class="border rounded-lg p-2 mt-1 text-sm">Sunset Elementary ⏎</div></div>
+              <div class="mt-3"><span class="text-xs font-medium text-gray-400">时间</span><div class="flex justify-between border rounded-lg p-2 mt-1"><span>下午 3:30</span><i class="fa-regular fa-clock"></i></div></div>
+              <div class="mt-5">
+                <div class="mock-btn brand-gradient text-white px-4 py-3 rounded-xl text-sm text-center" onclick="alert('模拟: 匹配司机中')">立即匹配可靠邻居</div>
+              </div>
+              <p class="text-[10px] text-gray-400 mt-3 text-center">背景认证司机优先显示</p>
+            </div>
+          </div>
+          <p class="text-xs text-center mt-2 text-gray-500">📅 行程发布 · 安全偏好设置</p>
+        </div>
+
+        <!-- 原型3: 匹配结果 (邻居列表带信任标签) -->
+        <div class="phone-frame">
+          <div class="phone-screen flex flex-col">
+            <div class="status-bar"><span>9:41</span><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="px-3 flex-1 overflow-auto">
+              <div class="font-medium mt-2">可选邻居司机 (4)</div>
+              <div class="mt-2 space-y-2">
+                <div class="flex items-center justify-between bg-white p-2 rounded-xl border">
+                  <div><span class="font-medium">Michael Chen</span><div class="badge-safe"><i class="fa-regular fa-star"></i> 4.98 · 86次</div></div>
+                  <i class="fa-regular fa-circle-check text-green-600"></i>
+                </div>
+                <div class="flex items-center justify-between bg-white p-2 rounded-xl border">
+                  <div><span class="font-medium">Lisa Park</span><div class="badge-safe"><i class="fa-regular fa-clock"></i> 准时率99%</div></div>
+                  <i class="fa-regular fa-circle-check text-green-600"></i>
+                </div>
+                <div class="flex items-center justify-between bg-white p-2 rounded-xl border opacity-70">
+                  <div><span class="font-medium">Tom Williams</span><div class="badge-safe">新司机</div></div>
+                  <i class="fa-regular fa-circle-question"></i>
+                </div>
+              </div>
+              <div class="mock-btn bg-gray-800 text-white p-2 rounded-full text-sm text-center mt-4" onclick="alert('模拟: 发送请求给Michael Chen')">请求同行 (Michael)</div>
+            </div>
+          </div>
+          <p class="text-xs text-center mt-2 text-gray-500">👥 匹配列表 · 信任徽章</p>
+        </div>
+
+        <!-- 原型4: 实时行程追踪 + SOS -->
+        <div class="phone-frame">
+          <div class="phone-screen flex flex-col">
+            <div class="status-bar"><span>9:41</span><span><i class="fa-solid fa-wifi"></i> <i class="fa-solid fa-battery-full"></i></span></div>
+            <div class="px-3 flex-1">
+              <div class="flex justify-between items-center"><span class="font-semibold">Emma的行程</span><span class="text-xs bg-green-100 px-2 py-1 rounded-full">预计15分钟</span></div>
+              <div class="h-28 bg-blue-100 rounded-xl mt-2 flex items-center justify-center text-gray-500"><i class="fa-regular fa-map"></i> 动态地图演示</div>
+              <div class="flex justify-between mt-3">
+                <div><span class="text-xs text-gray-500">司机</span><div class="font-medium">Sarah M.</div></div>
+                <div><span class="text-xs text-gray-500">车牌</span><div class="font-medium">7ABC123</div></div>
+              </div>
+              <div class="flex justify-around mt-5">
+                <div class="mock-btn bg-red-50 text-red-600 px-4 py-2 rounded-full text-sm border border-red-200" onclick="alert('模拟: SOS紧急联系客服')"><i class="fa-solid fa-phone"></i> SOS</div>
+                <div class="mock-btn bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm border" onclick="alert('模拟: 分享实时位置')"><i class="fa-regular fa-location-dot"></i> 分享</div>
+              </div>
+              <div class="mt-4 text-xs bg-gray-100 p-2 rounded-lg text-center">车辆正在行驶 · 上次更新 5秒前</div>
+            </div>
+          </div>
+          <p class="text-xs text-center mt-2 text-gray-500">🚗 实时守护 · SOS一键求助</p>
+        </div>
+      </div>
+
+      <!-- 用户旅程/flow 用mermaid 和 功能地图 -->
+      <div class="grid md:grid-cols-2 gap-8 mt-10">
+        <div>
+          <span class="text-sm font-semibold text-gray-600"><i class="fa-regular fa-rectangle-ad mr-1"></i>核心用户旅程 (家长视角)</span>
+          <div class="mermaid mt-2">
+            journey
+              title 家长发布拼车到接回孩子
+              section 发布需求
+                打开App: 3: 家长
+                选择孩子/学校: 4
+                确认匹配: 4
+              section 行程前
+                司机接单确认: 5
+                收到司机出发提醒: 4
+              section 行程中
+                实时查看位置: 5
+                孩子上车通知: 5
+                预计到达更新: 4
+              section 到达
+                孩子下车确认: 5
+                互评 & 信任分更新: 4
+          </div>
+        </div>
+        <div>
+          <span class="text-sm font-semibold text-gray-600"><i class="fa-regular fa-diagram-lean-canvas mr-1"></i>功能地图 (MVP)</span>
+          <div class="bg-white p-4 rounded-2xl shadow-sm text-sm">
+            <ul class="grid grid-cols-2 gap-1">
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 注册/登录</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 背景认证</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 家庭档案</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 发布行程</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 智能匹配</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 即时聊天</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 实时地图</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> SOS紧急</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 支付/积分</li>
+              <li><i class="fa-regular fa-circle-check text-green-500 w-5"></i> 评价系统</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设计亮点与创新说明 -->
+      <div class="bg-indigo-50 p-6 rounded-3xl mt-6">
+        <p class="font-bold text-indigo-900 text-lg flex items-center"><i class="fa-regular fa-gem mr-2"></i>设计亮点 & 创新点</p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-3 text-indigo-900">
+          <div class="bg-white/70 p-3 rounded-xl"><i class="fa-regular fa-fingerprint text-xl"></i> <span class="font-medium">背景认证徽章分层</span> — 基础、高级、社区认可三级，快速建立信任。</div>
+          <div class="bg-white/70 p-3 rounded-xl"><i class="fa-regular fa-map-location-dot text-xl"></i> <span class="font-medium">守护路线偏离预警</span> — 利用地理围栏，异常即通知紧急联系人。</div>
+          <div class="bg-white/70 p-3 rounded-xl"><i class="fa-regular fa-bell text-xl"></i> <span class="font-medium">孩子上车打卡</span> — 司机端需拍照/验证码确认，双重保险。</div>
+        </div>
+        <p class="text-sm text-indigo-800 mt-4">设计风格：友好圆角 + 深邃蓝营造可靠感，点缀暖色强调紧急与关怀。每个界面都围绕“安心感”构建，降低家长焦虑。</p>
+      </div>
+    </section>
+
+    <!-- 脚注 -->
+    <div class="border-t pt-6 text-xs text-gray-400 flex justify-between">
+      <span>Neighbor · 产品需求文档 & 高保真原型  · 内部使用 v1.0</span>
+      <span>交互原型中按钮均有点击演示</span>
+    </div>
+  </div>
+
+  <!-- 简单的交互JS (模拟点击反馈) -->
+  <script>
+    (function() {
+      // 所有带 mock-btn 类的元素点击都会有一个轻提示 (已内联onclick, 但以防万一)
+      const mockBtns = document.querySelectorAll('.mock-btn');
+      mockBtns.forEach(btn => {
+        // 如果没有内联事件, 加一个默认提示 (但上面已经加了alert, 为避免重复, 这里不覆盖)
+        if (!btn.hasAttribute('onclick')) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            alert('Neighbor模拟交互: 此按钮演示界面跳转/反馈');
+          });
+        }
+      });
+    })();
+
+    // 初始化Mermaid (手动)
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { 'primaryColor': '#2B4F8C', 'primaryTextColor': '#fff', 'primaryBorderColor': '#2B4F8C', 'lineColor': '#4895D6' } });
+  </script>
+  <!-- 加载完再次渲染 -->
+  <script>
+    window.onload = function() {
+      mermaid.init(undefined, '.mermaid');
+    }
+  </script>
+</body>
+</html>
